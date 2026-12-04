@@ -25,6 +25,7 @@ val desktopReplaced = listOf(
     "storage/GallerySaver.kt",
     "storage/OriginalReplacer.kt",
     "storage/TagFolderCopy.kt",
+    "storage/TagPruning.kt",
     "storage/UpdateChecker.kt",
     "storage/OpenInGallery.kt",
     "storage/WallpaperSetter.kt",

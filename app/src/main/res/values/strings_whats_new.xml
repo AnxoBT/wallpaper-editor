@@ -4,7 +4,9 @@
          Al publicar una versión, cambiar estos puntos (uno por línea, separados por \n). -->
     <string name="whats_new_title">What\'s new in %1$s</string>
     <string name="whats_new_ok">OK</string>
-    <string name="whats_new_items">See all only closes when you drag it from the top (handle or title); scrolling the photos always scrolls.</string>
+    <string name="whats_new_items">Tags of the photos you delete (in the app or in the gallery) are removed automatically; if the photo comes back within 30 days, it gets them back.
+Nothing is lost when you switch phones: tags wait for their photos to arrive.
+In Manage tags, a button removes those of photos you no longer have.</string>
     <string name="settings_whats_new">What\'s new</string>
     <string name="settings_whats_new_desc">What changed in this version</string>
 </resources>

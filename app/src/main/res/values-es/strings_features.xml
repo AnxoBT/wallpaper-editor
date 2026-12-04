@@ -119,4 +119,14 @@
     <string name="widget_preview_home">Escritorio · toca para ver el bloqueo</string>
     <string name="widget_preview_weather">Nublado</string>
     <string name="widget_preview_home_only">Escritorio · atrás para salir</string>
+    <string name="tags_forget_title">Quitar fotos borradas</string>
+    <string name="tags_forget_confirm">Quitar</string>
+    <plurals name="tags_forget">
+        <item quantity="one">Quitar las etiquetas de %1$d foto que ya no está en el móvil</item>
+        <item quantity="other">Quitar las etiquetas de %1$d fotos que ya no están en el móvil</item>
+    </plurals>
+    <plurals name="tags_forget_text">
+        <item quantity="one">Se quitarán las etiquetas de %1$d foto que no está en la galería. Si vuelve antes de 30 días, las recupera.</item>
+        <item quantity="other">Se quitarán las etiquetas de %1$d fotos que no están en la galería. Si vuelven antes de 30 días, las recuperan.</item>
+    </plurals>
 </resources>

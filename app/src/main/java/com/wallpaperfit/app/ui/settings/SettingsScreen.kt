@@ -43,6 +43,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.ui.res.pluralStringResource
 import com.wallpaperfit.app.storage.TagFolderCopy
+import com.wallpaperfit.app.storage.TagPruning
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -274,6 +275,28 @@ private fun ManageTagsDialog(tags: PhotoTags, onDismiss: () -> Unit) {
     val present by produceState<Map<String, Int>?>(null, all) { value = tags.presentNames().ifEmpty { null } }
     val list = remember(all, created, wanted, present) { tags.all(present).filter { PhotoTags.fold(it.first).contains(wanted) } }
     val canCreate = wanted.isNotEmpty() && list.none { PhotoTags.fold(it.first) == wanted }
+    // Fotos con etiquetas que ya no están (borradas antes de que se quitaran solas, o de otro móvil).
+    val missing = remember(all, present) {
+        if (present == null || !TagPruning.ENABLED || !TagPruning.fullAccess(context)) emptySet() else tags.missing(present!!)
+    }
+    var confirmForget by remember { mutableStateOf(false) }
+    if (confirmForget) {
+        AlertDialog(
+            onDismissRequest = { confirmForget = false },
+            title = { Text(stringResource(R.string.tags_forget_title)) },
+            text = { Text(pluralStringResource(R.plurals.tags_forget_text, missing.size, missing.size)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        tags.forget(missing)
+                        confirmForget = false
+                    },
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                ) { Text(stringResource(R.string.tags_forget_confirm)) }
+            },
+            dismissButton = { TextButton(onClick = { confirmForget = false }) { Text(stringResource(R.string.action_cancel)) } },
+        )
+    }
     var editing by remember { mutableStateOf<String?>(null) }
     editing?.let { tag ->
         var name by remember(tag) { mutableStateOf(tag) }
@@ -353,6 +376,11 @@ private fun ManageTagsDialog(tags: PhotoTags, onDismiss: () -> Unit) {
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.primary,
                         )
+                    }
+                }
+                if (missing.isNotEmpty() && query.isEmpty()) {
+                    TextButton(onClick = { confirmForget = true }) {
+                        Text(pluralStringResource(R.plurals.tags_forget, missing.size, missing.size))
                     }
                 }
                 LazyColumn {

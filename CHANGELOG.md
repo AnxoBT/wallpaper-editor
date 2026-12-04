@@ -4,6 +4,16 @@ All notable changes to Wallpaper Editor. Versions follow [Semantic Versioning](h
 1.0.**1** for fixes, 1.**1**.0 for new features or changes in behaviour.
 [Español más abajo](#registro-de-cambios).
 
+## v1.4.0 — 2026-12-04
+
+- **Tags of deleted photos are removed automatically**, whether you delete them in the app or in the
+  phone's gallery. If the photo comes back within 30 days (undo, gallery trash), it gets its tags back.
+- **Switching phones is safe**: only photos this phone has seen lose their tags, so tags restored from
+  the backup or imported from the JSON wait for their photos. The list of seen photos is not backed up.
+- **Manage tags** shows a button to remove the tags of photos that are no longer on the phone (for
+  those deleted before this version), with confirmation.
+- Nothing is removed without access to all photos, and on Windows tags are kept.
+
 ## v1.3.1 — 2026-11-20
 
 - **See all** only closes when you drag it down from the top (handle or title), with the ✕, by
@@ -62,6 +72,16 @@ First stable version.
 
 Versiones con [Versionado Semántico](https://semver.org/lang/es/): 1.0.**1** para arreglos,
 1.**1**.0 para funciones nuevas o cambios de comportamiento.
+
+## v1.4.0 — 2026-12-04
+
+- **Las etiquetas de las fotos borradas se quitan solas**, las borres desde la app o desde la galería
+  del móvil. Si la foto vuelve antes de 30 días (deshacer, papelera de la galería), recupera sus etiquetas.
+- **Cambiar de móvil es seguro**: solo pierden etiquetas las fotos que este móvil ha visto, así que las
+  restauradas de la copia o importadas del JSON esperan a sus fotos. La lista de fotos vistas no va en la copia.
+- **Gestionar etiquetas** tiene un botón para quitar las de fotos que ya no están en el móvil (las
+  borradas antes de esta versión), con confirmación.
+- Sin acceso a todas las fotos no se quita nada, y en Windows las etiquetas se quedan.
 
 ## v1.3.1 — 2026-11-20
 

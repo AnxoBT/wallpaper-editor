@@ -93,4 +93,34 @@ class PhotoTagsTest {
         assertFalse(evil.contains("..") || evil.contains("\\") || evil.contains("/") || evil.contains(":"))
         assertEquals("_", PhotoTags.folderName(".."))
     }
+
+    private val dia = 24L * 60 * 60 * 1000
+
+    @Test
+    fun `una foto vista que se borra pierde sus etiquetas`() {
+        val antes = PhotoTags.Pruned(mapOf("a.jpg" to setOf("anime"), "b.jpg" to setOf("cine")), setOf("a.jpg", "b.jpg"), emptyMap())
+        val despues = PhotoTags.pruned(antes, mapOf("b.jpg" to 1), 0)
+        assertEquals(mapOf("b.jpg" to setOf("cine")), despues.tags)
+        assertEquals(setOf("anime"), despues.gone.getValue("a.jpg").tags)
+    }
+
+    @Test
+    fun `en un movil nuevo las etiquetas esperan a sus fotos`() {
+        // Restauradas o importadas: este móvil no ha visto aún las fotos, no se quita nada.
+        val nuevo = PhotoTags.Pruned(mapOf("a.jpg" to setOf("anime")), emptySet(), emptyMap())
+        val sinFotos = PhotoTags.pruned(nuevo, mapOf("otra.jpg" to 1), 0)
+        assertEquals(nuevo.tags, sinFotos.tags)
+        // Llega la foto: pasa a vista; si luego se borra, ya se quita.
+        val conFoto = PhotoTags.pruned(sinFotos, mapOf("a.jpg" to 1), 0)
+        assertEquals(setOf("a.jpg"), conFoto.seen)
+        assertTrue(PhotoTags.pruned(conFoto, mapOf("otra.jpg" to 1), 0).tags.isEmpty())
+    }
+
+    @Test
+    fun `si la foto vuelve antes de 30 dias recupera sus etiquetas`() {
+        val borrada = PhotoTags.pruned(PhotoTags.Pruned(mapOf("a.jpg" to setOf("anime")), setOf("a.jpg"), emptyMap()), mapOf("x.jpg" to 1), 0)
+        assertEquals(mapOf("a.jpg" to setOf("anime")), PhotoTags.pruned(borrada, mapOf("a.jpg" to 1), 29 * dia).tags)
+        assertTrue(PhotoTags.pruned(borrada, mapOf("a.jpg" to 1), 31 * dia).tags.isEmpty())
+        assertTrue(PhotoTags.pruned(borrada, mapOf("x.jpg" to 1), 31 * dia).gone.isEmpty())
+    }
 }

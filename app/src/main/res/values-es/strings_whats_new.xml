@@ -4,7 +4,9 @@
          Al publicar una versión, cambiar estos puntos (uno por línea, separados por \n). -->
     <string name="whats_new_title">Novedades de la %1$s</string>
     <string name="whats_new_ok">Entendido</string>
-    <string name="whats_new_items">Ver todas solo se cierra al arrastrarla desde arriba (barrita o título); deslizar sobre las fotos siempre hace scroll.</string>
+    <string name="whats_new_items">Las etiquetas de las fotos que borras (desde la app o desde la galería) se quitan solas; si la foto vuelve antes de 30 días, las recupera.
+Al cambiar de móvil no se pierde nada: las etiquetas esperan a que lleguen sus fotos.
+En Gestionar etiquetas, un botón quita las de fotos que ya no tienes.</string>
     <string name="settings_whats_new">Novedades</string>
     <string name="settings_whats_new_desc">Qué cambia en esta versión</string>
 </resources>

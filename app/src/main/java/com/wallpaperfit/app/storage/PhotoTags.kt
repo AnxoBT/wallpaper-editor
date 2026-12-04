@@ -23,10 +23,18 @@ import java.text.Normalizer
  * usarlas como fuente del fondo dinámico. Se guardan en la app, sin tocar las fotos, por nombre de
  * archivo: el nombre no cambia al reinstalar ni al pasar las fotos a otro móvil, así que entran en
  * la copia de seguridad y se pueden exportar e importar como JSON ({"foto.jpg": ["etiqueta"]}).
+ *
+ * Las de las fotos que se borran (desde la app o desde la galería) se quitan solas ([prune]), pero
+ * solo las de fotos que este móvil ha visto: en un móvil nuevo, las etiquetas restauradas o
+ * importadas esperan a que lleguen sus fotos. Lo quitado se guarda 30 días por si la foto vuelve
+ * (deshacer, sacarla de la papelera de la galería).
  */
 class PhotoTags private constructor(private val context: Context) {
 
     private val prefs = context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
+
+    /** Lo que es solo de este móvil (no va en la copia de seguridad): fotos vistas y etiquetas quitadas. */
+    private val device = context.getSharedPreferences(DEVICE_PREFERENCES, Context.MODE_PRIVATE)
 
     private val _tags = MutableStateFlow(read())
 
@@ -64,6 +72,62 @@ class PhotoTags private constructor(private val context: Context) {
     fun set(name: String, tags: Set<String>) {
         val clean = tags.map(::clean).filter { it.isNotEmpty() }.toSortedSet()
         save(if (clean.isEmpty()) _tags.value - name else _tags.value + (name to clean))
+        if (clean.isNotEmpty()) markSeen(setOf(name)) // se está etiquetando aquí: la foto está en este móvil
+    }
+
+    /**
+     * Quita las etiquetas de las fotos que este móvil ha visto y ya no están en [present] (todas las
+     * fotos de la galería, por nombre), y devuelve las de las que han vuelto. Devuelve cuántas fotos
+     * han perdido sus etiquetas.
+     */
+    @Synchronized
+    fun prune(present: Map<String, Int>, now: Long = System.currentTimeMillis()): Int {
+        val before = Pruned(_tags.value, readSeen(), readGone())
+        val after = pruned(before, present, now)
+        if (after.tags != before.tags) save(after.tags)
+        if (after.seen != before.seen) device.edit().putString(KEY_SEEN, JSONArray(after.seen.sorted()).toString()).apply()
+        if (after.gone != before.gone) saveGone(after.gone)
+        return before.tags.keys.count { it !in after.tags }
+    }
+
+    /** Fotos con etiquetas que no están en [present], aunque este móvil no las haya visto nunca. */
+    fun missing(present: Map<String, Int>): Set<String> = _tags.value.keys.filterTo(HashSet()) { (present[it] ?: 0) == 0 }
+
+    /** Quita a mano las etiquetas de [names] (se guardan 30 días por si las fotos vuelven). Devuelve cuántas. */
+    @Synchronized
+    fun forget(names: Set<String>, now: Long = System.currentTimeMillis()): Int {
+        val gone = _tags.value.filterKeys { it in names }
+        if (gone.isEmpty()) return 0
+        saveGone(readGone() + gone.mapValues { Gone(it.value, now) })
+        save(_tags.value - gone.keys)
+        return gone.size
+    }
+
+    private fun markSeen(names: Set<String>) {
+        val seen = readSeen()
+        if (!seen.containsAll(names)) device.edit().putString(KEY_SEEN, JSONArray((seen + names).sorted()).toString()).apply()
+    }
+
+    private fun readSeen(): Set<String> = try {
+        readTags(JSONArray(device.getString(KEY_SEEN, "[]")))
+    } catch (e: Exception) {
+        emptySet()
+    }
+
+    private fun readGone(): Map<String, Gone> = try {
+        val json = JSONObject(device.getString(KEY_GONE, "{}") ?: "{}")
+        json.keys().asSequence().associateWith { name ->
+            val entry = json.getJSONObject(name)
+            Gone(readTags(entry.getJSONArray("t")), entry.getLong("d"))
+        }
+    } catch (e: Exception) {
+        emptyMap()
+    }
+
+    private fun saveGone(value: Map<String, Gone>) {
+        val json = JSONObject()
+        value.toSortedMap().forEach { (name, gone) -> json.put(name, JSONObject().put("t", JSONArray(gone.tags.toList())).put("d", gone.at)) }
+        device.edit().putString(KEY_GONE, json.toString()).apply()
     }
 
     /** Etiqueta de las favoritas ("favoritas" o "favorites", según el idioma de la app). */
@@ -89,7 +153,10 @@ class PhotoTags private constructor(private val context: Context) {
     @Synchronized
     fun copy(from: String, to: String) {
         val tags = of(from)
-        if (tags.isNotEmpty()) save(_tags.value + (to to (of(to) + tags).toSortedSet()))
+        if (tags.isNotEmpty()) {
+            save(_tags.value + (to to (of(to) + tags).toSortedSet()))
+            markSeen(setOf(to))
+        }
     }
 
     /**
@@ -208,16 +275,23 @@ class PhotoTags private constructor(private val context: Context) {
             null
         }
 
-    /** Cuántas fotos de la galería hay con cada nombre (copias en otra carpeta, una más). Vacío sin permiso. */
+    /**
+     * Cuántas fotos de la galería hay con cada nombre (copias en otra carpeta, una más). Vacío sin
+     * permiso. De paso quita las etiquetas de las fotos borradas ([prune]) si se ven todas las fotos.
+     */
     suspend fun presentNames(): Map<String, Int> = withContext(Dispatchers.IO) {
         val found = HashMap<String, Int>()
-        try {
+        val read = try {
             context.contentResolver.query(MediaCollections.images, arrayOf(MediaStore.Images.Media.DISPLAY_NAME), null, null, null)?.use { cursor ->
                 while (cursor.moveToNext()) cursor.getString(0)?.let { found[it] = (found[it] ?: 0) + 1 }
-            }
+                true
+            } ?: false
         } catch (e: Exception) {
-            // Sin permiso de fotos no hay nada que contar.
+            false // Sin permiso de fotos no hay nada que contar.
         }
+        // Sin leer la galería entera (sin permiso, acceso parcial, error) no se quita nada: las
+        // fotos que no se ven parecerían borradas.
+        if (read && found.isNotEmpty() && TagPruning.ENABLED && TagPruning.fullAccess(context)) prune(found)
         found
     }
 
@@ -270,6 +344,12 @@ class PhotoTags private constructor(private val context: Context) {
         return found
     }
 
+    /** Etiquetas de una foto borrada y cuándo se quitaron. */
+    data class Gone(val tags: Set<String>, val at: Long)
+
+    /** Etiquetas por foto, fotos vistas en este móvil y etiquetas quitadas. */
+    data class Pruned(val tags: Map<String, Set<String>>, val seen: Set<String>, val gone: Map<String, Gone>)
+
     companion object {
         /**
          * Nombre de la carpeta para copiar las fotos de una etiqueta: la etiqueta con la primera letra
@@ -281,12 +361,48 @@ class PhotoTags private constructor(private val context: Context) {
                 .ifEmpty { "_" }.replaceFirstChar { it.uppercase() }
 
         private const val PREFERENCES = "photo_tags"
+
+        /** Fuera de la copia de seguridad (backup_rules / data_extraction_rules solo incluyen [PREFERENCES]). */
+        private const val DEVICE_PREFERENCES = "photo_tags_device"
+        private const val KEY_SEEN = "seen"
+        private const val KEY_GONE = "gone"
+
+        /** Cuánto se guardan las etiquetas de una foto borrada por si vuelve (lo que dura la papelera). */
+        const val KEEP_GONE_MS = 30L * 24 * 60 * 60 * 1000
         private const val KEY_TAGS = "tags"
         private const val KEY_CREATED = "created"
         private const val EXTERNAL_STORAGE_DOCUMENTS = "com.android.externalstorage.documents"
 
         /** Clave de las etiquetas sin fotos en el JSON exportado (ninguna foto se llama así). */
         private const val JSON_CREATED = "#created"
+
+        /**
+         * Limpieza de [state] con las fotos que hay ([present]): las fotos con etiquetas que están
+         * pasan a vistas; las vistas que ya no están pierden sus etiquetas (a [Pruned.gone]); las que
+         * vuelven antes de [KEEP_GONE_MS] las recuperan. Las que este móvil nunca ha visto (etiquetas
+         * restauradas o importadas de otro móvil) no se tocan.
+         */
+        fun pruned(state: Pruned, present: Map<String, Int>, now: Long): Pruned {
+            val here = { name: String -> (present[name] ?: 0) > 0 }
+            val tags = state.tags.toMutableMap()
+            val gone = state.gone.filterValues { now - it.at < KEEP_GONE_MS }.toMutableMap()
+            for (name in gone.keys.filter(here)) {
+                val back = gone.remove(name)!!.tags
+                tags[name] = (tags[name].orEmpty() + back).toSortedSet()
+            }
+            val seen = state.seen.filterTo(HashSet()) { it in tags }
+            for ((name, set) in tags.entries.toList()) {
+                when {
+                    here(name) -> seen += name
+                    name in seen -> {
+                        gone[name] = Gone(set, now)
+                        tags.remove(name)
+                        seen.remove(name)
+                    }
+                }
+            }
+            return Pruned(tags, seen, gone)
+        }
 
         /** Etiqueta guardada: en minúsculas y sin espacios de más. */
         fun clean(tag: String): String = tag.trim().replace(Regex("\\s+"), " ").lowercase()

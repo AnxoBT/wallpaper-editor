@@ -115,4 +115,14 @@
     <string name="widget_preview_home">Home screen · tap for lock screen</string>
     <string name="widget_preview_weather">Cloudy</string>
     <string name="widget_preview_home_only">Home screen · back to close</string>
+    <string name="tags_forget_title">Remove deleted photos</string>
+    <string name="tags_forget_confirm">Remove</string>
+    <plurals name="tags_forget">
+        <item quantity="one">Remove the tags of %1$d photo that is no longer on the phone</item>
+        <item quantity="other">Remove the tags of %1$d photos that are no longer on the phone</item>
+    </plurals>
+    <plurals name="tags_forget_text">
+        <item quantity="one">The tags of %1$d photo that is not in the gallery will be removed. If it comes back within 30 days, it gets them back.</item>
+        <item quantity="other">The tags of %1$d photos that are not in the gallery will be removed. If they come back within 30 days, they get them back.</item>
+    </plurals>
 </resources>
