@@ -218,6 +218,7 @@ fun SettingsScreen(onBack: () -> Unit, onWelcome: () -> Unit = {}, onWhatsNew: (
                     LinkRow(Icons.Outlined.FileUpload, stringResource(R.string.settings_tags_export), stringResource(R.string.settings_tags_export_desc, tagged.size)) {
                         exportTags.launch("etiquetas.json")
                     }
+                    GalleryFavoritesRow(tags, snackbar)
                 }
             }
 
@@ -241,7 +242,7 @@ fun SettingsScreen(onBack: () -> Unit, onWelcome: () -> Unit = {}, onWhatsNew: (
 }
 
 @Composable
-private fun LinkRow(icon: ImageVector, title: String, subtitle: String, onClick: (() -> Unit)?) {
+internal fun LinkRow(icon: ImageVector, title: String, subtitle: String, onClick: (() -> Unit)?) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier

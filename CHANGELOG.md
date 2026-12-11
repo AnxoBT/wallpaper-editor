@@ -4,6 +4,13 @@ All notable changes to Wallpaper Editor. Versions follow [Semantic Versioning](h
 1.0.**1** for fixes, 1.**1**.0 for new features or changes in behaviour.
 [Español más abajo](#registro-de-cambios).
 
+## v1.5.0 — 2026-12-11
+
+- **Favorites in sync with the gallery**: in Settings › Photo tags a row appears when the app's favorites and
+  the gallery's don't match. From there you can mark them as favorites in the gallery (Android asks once for
+  all of them), add here the ones that are only favorites in the gallery, or remove from the gallery's
+  favorites the ones that aren't favorites here. Only the favorite mark changes; the photos are not modified.
+
 ## v1.4.0 — 2026-12-04
 
 - **Tags of deleted photos are removed automatically**, whether you delete them in the app or in the
@@ -72,6 +79,13 @@ First stable version.
 
 Versiones con [Versionado Semántico](https://semver.org/lang/es/): 1.0.**1** para arreglos,
 1.**1**.0 para funciones nuevas o cambios de comportamiento.
+
+## v1.5.0 — 2026-12-11
+
+- **Favoritas iguales que en la galería**: en Ajustes › Etiquetas de las fotos sale una fila cuando las favoritas
+  de la app y las de la galería no coinciden. Desde ahí puedes marcarlas como favoritas en la galería (Android
+  pide confirmar una vez para todas), añadir aquí las que solo son favoritas en la galería o quitar de las
+  favoritas de la galería las que aquí no lo son. Solo cambia la marca de favorita; las fotos no se tocan.
 
 ## v1.4.0 — 2026-12-04
 

@@ -125,4 +125,29 @@
         <item quantity="one">The tags of %1$d photo that is not in the gallery will be removed. If it comes back within 30 days, it gets them back.</item>
         <item quantity="other">The tags of %1$d photos that are not in the gallery will be removed. If they come back within 30 days, they get them back.</item>
     </plurals>
+    <string name="favorites_sync_title">Favorites differ from the gallery</string>
+    <string name="favorites_sync_text">Only the favorite mark changes; the photos are not modified. The gallery asks for confirmation.</string>
+    <string name="favorites_sync_done">Gallery favorites updated.</string>
+    <string name="favorites_sync_failed">The gallery did not accept the request.</string>
+    <string name="favorites_sync_imported">%1$d photos added to favorites.</string>
+    <plurals name="favorites_sync_app_only">
+        <item quantity="one">%1$d favorite here is not a favorite in the gallery</item>
+        <item quantity="other">%1$d favorites here are not favorites in the gallery</item>
+    </plurals>
+    <plurals name="favorites_sync_gallery_only">
+        <item quantity="one">%1$d gallery favorite is not a favorite here</item>
+        <item quantity="other">%1$d gallery favorites are not favorites here</item>
+    </plurals>
+    <plurals name="favorites_sync_mark">
+        <item quantity="one">Mark %1$d as favorite in the gallery</item>
+        <item quantity="other">Mark %1$d as favorites in the gallery</item>
+    </plurals>
+    <plurals name="favorites_sync_import">
+        <item quantity="one">Add %1$d gallery favorite here</item>
+        <item quantity="other">Add %1$d gallery favorites here</item>
+    </plurals>
+    <plurals name="favorites_sync_unmark">
+        <item quantity="one">Remove %1$d from the gallery favorites</item>
+        <item quantity="other">Remove %1$d from the gallery favorites</item>
+    </plurals>
 </resources>

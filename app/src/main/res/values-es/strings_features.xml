@@ -129,4 +129,29 @@
         <item quantity="one">Se quitarán las etiquetas de %1$d foto que no está en la galería. Si vuelve antes de 30 días, las recupera.</item>
         <item quantity="other">Se quitarán las etiquetas de %1$d fotos que no están en la galería. Si vuelven antes de 30 días, las recuperan.</item>
     </plurals>
+    <string name="favorites_sync_title">Favoritas distintas de la galería</string>
+    <string name="favorites_sync_text">Solo cambia la marca de favorita; las fotos no se tocan. La galería pide confirmación.</string>
+    <string name="favorites_sync_done">Favoritas de la galería actualizadas.</string>
+    <string name="favorites_sync_failed">La galería no ha aceptado la petición.</string>
+    <string name="favorites_sync_imported">%1$d fotos añadidas a favoritas.</string>
+    <plurals name="favorites_sync_app_only">
+        <item quantity="one">%1$d favorita aquí no lo es en la galería</item>
+        <item quantity="other">%1$d favoritas aquí no lo son en la galería</item>
+    </plurals>
+    <plurals name="favorites_sync_gallery_only">
+        <item quantity="one">%1$d favorita de la galería no lo es aquí</item>
+        <item quantity="other">%1$d favoritas de la galería no lo son aquí</item>
+    </plurals>
+    <plurals name="favorites_sync_mark">
+        <item quantity="one">Marcar %1$d como favorita en la galería</item>
+        <item quantity="other">Marcar %1$d como favoritas en la galería</item>
+    </plurals>
+    <plurals name="favorites_sync_import">
+        <item quantity="one">Añadir aquí %1$d favorita de la galería</item>
+        <item quantity="other">Añadir aquí %1$d favoritas de la galería</item>
+    </plurals>
+    <plurals name="favorites_sync_unmark">
+        <item quantity="one">Quitar %1$d de las favoritas de la galería</item>
+        <item quantity="other">Quitar %1$d de las favoritas de la galería</item>
+    </plurals>
 </resources>

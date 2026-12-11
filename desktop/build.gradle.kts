@@ -32,6 +32,7 @@ val desktopReplaced = listOf(
     "ui/DeviceScreen.kt",
     "ui/Platform.kt",
     "ui/settings/AppLanguage.kt",
+    "ui/settings/GalleryFavorites.kt",
     "ui/wallpapers/WallpapersScreen.kt",
     "ui/wallpapers/WallpapersViewModel.kt",
     "ui/wallpapers/WidgetPreview.kt",
