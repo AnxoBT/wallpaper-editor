@@ -8,3 +8,8 @@ import com.wallpaperfit.app.storage.PhotoTags
 @Suppress("UNUSED_PARAMETER")
 @Composable
 fun GalleryFavoritesRow(tags: PhotoTags, snackbar: SnackbarHostState) = Unit
+
+/** En Windows las fotos se enseñan en el Explorador: no hay app que elegir. */
+@Suppress("UNUSED_PARAMETER")
+@Composable
+fun OpenWithRow(snackbar: SnackbarHostState) = Unit

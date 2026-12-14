@@ -27,3 +27,4 @@ keystore.properties
 
 # Notas locales (móvil de pruebas, carpetas del usuario): nunca al repositorio
 CLAUDE.local.md
+.kotlin/

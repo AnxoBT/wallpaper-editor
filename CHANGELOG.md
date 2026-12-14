@@ -4,6 +4,14 @@ All notable changes to Wallpaper Editor. Versions follow [Semantic Versioning](h
 1.0.**1** for fixes, 1.**1**.0 for new features or changes in behaviour.
 [Español más abajo](#registro-de-cambios).
 
+## v1.5.1 — 2026-12-14
+
+- **Favorites that don't match the gallery** now only tells you which ones they are, with a thumbnail. Tap one to
+  open it in your gallery and change its heart there yourself; the app no longer touches the gallery's favorites
+  (some galleries keep their own and didn't show the change).
+- **Open in gallery** (long-press a photo) remembers the app you choose the first time. You can change it in
+  Settings › Photo tags › Open photos with.
+
 ## v1.5.0 — 2026-12-11
 
 - **Favorites in sync with the gallery**: in Settings › Photo tags a row appears when the app's favorites and
@@ -79,6 +87,14 @@ First stable version.
 
 Versiones con [Versionado Semántico](https://semver.org/lang/es/): 1.0.**1** para arreglos,
 1.**1**.0 para funciones nuevas o cambios de comportamiento.
+
+## v1.5.1 — 2026-12-14
+
+- **Favoritas distintas de la galería** ahora solo te dice cuáles son, con su miniatura. Toca una para abrirla en tu
+  galería y cambiar allí su corazón; la app ya no toca las favoritas de la galería (algunas guardan las suyas aparte
+  y no enseñaban el cambio).
+- **Abrir en la galería** (mantén pulsada una foto) recuerda la app que elijas la primera vez. Se cambia en
+  Ajustes › Etiquetas de las fotos › Abrir fotos con.
 
 ## v1.5.0 — 2026-12-11
 

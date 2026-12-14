@@ -130,10 +130,9 @@
         <item quantity="other">Se quitarán las etiquetas de %1$d fotos que no están en la galería. Si vuelven antes de 30 días, las recuperan.</item>
     </plurals>
     <string name="favorites_sync_title">Favoritas distintas de la galería</string>
-    <string name="favorites_sync_text">Solo cambia la marca de favorita; las fotos no se tocan. La galería pide confirmación.</string>
-    <string name="favorites_sync_done">Favoritas de la galería actualizadas.</string>
-    <string name="favorites_sync_failed">La galería no ha aceptado la petición.</string>
-    <string name="favorites_sync_imported">%1$d fotos añadidas a favoritas.</string>
+    <string name="favorites_sync_text">Estas son las fotos que no cuadran. Toca una para verla en tu galería. Si al volver sigue en la lista, espera un poco: a veces la galería tarda en guardarlo.</string>
+    <string name="favorites_sync_failed">No hay ninguna galería para abrir la foto.</string>
+    <string name="favorites_sync_open">Abrir en la galería</string>
     <plurals name="favorites_sync_app_only">
         <item quantity="one">%1$d favorita aquí no lo es en la galería</item>
         <item quantity="other">%1$d favoritas aquí no lo son en la galería</item>
@@ -143,15 +142,15 @@
         <item quantity="other">%1$d favoritas de la galería no lo son aquí</item>
     </plurals>
     <plurals name="favorites_sync_mark">
-        <item quantity="one">Marcar %1$d como favorita en la galería</item>
-        <item quantity="other">Marcar %1$d como favoritas en la galería</item>
-    </plurals>
-    <plurals name="favorites_sync_import">
-        <item quantity="one">Añadir aquí %1$d favorita de la galería</item>
-        <item quantity="other">Añadir aquí %1$d favoritas de la galería</item>
+        <item quantity="one">Favorita aquí pero no en la galería</item>
+        <item quantity="other">Favoritas aquí pero no en la galería</item>
     </plurals>
     <plurals name="favorites_sync_unmark">
-        <item quantity="one">Quitar %1$d de las favoritas de la galería</item>
-        <item quantity="other">Quitar %1$d de las favoritas de la galería</item>
+        <item quantity="one">Favorita en la galería pero no aquí</item>
+        <item quantity="other">Favoritas en la galería pero no aquí</item>
     </plurals>
+    <string name="open_with_title">Abrir fotos con</string>
+    <string name="open_with_chosen">%1$s · toca para elegir otra la próxima vez</string>
+    <string name="open_with_none">Se pregunta la primera vez que abres una foto (manteniéndola pulsada › abrir)</string>
+    <string name="open_with_forgotten">La próxima vez que abras una foto te preguntará con qué app.</string>
 </resources>

@@ -4,8 +4,8 @@
          Al publicar una versión, cambiar estos puntos (uno por línea, separados por \n). -->
     <string name="whats_new_title">Novedades de la %1$s</string>
     <string name="whats_new_ok">Entendido</string>
-    <string name="whats_new_items">Si las favoritas de la app y las de la galería no coinciden, en Ajustes › Etiquetas de las fotos puedes igualarlas en un toque.
-Solo cambia la marca de favorita: las fotos no se tocan.</string>
+    <string name="whats_new_items">Favoritas distintas de la galería solo te dice cuáles son; toca una para abrirla en tu galería y cambiarla allí.
+Abrir en la galería (mantén pulsada una foto) recuerda la app que elijas; se cambia en Ajustes › Abrir fotos con.</string>
     <string name="settings_whats_new">Novedades</string>
     <string name="settings_whats_new_desc">Qué cambia en esta versión</string>
 </resources>
