@@ -89,7 +89,10 @@
 - Find photos by tag in the picker and in the wallpaper list: type to narrow the tags, tap a tag
   once to require it, twice to exclude it, three times to remove it. Several tags combine (all the
   required ones, none of the excluded ones), and each shows how many photos really have it
-- See the photos without tags, and open any photo in your gallery app
+- See the photos without tags, and open any photo in your gallery app (it remembers the app you pick; change it
+  in Settings)
+- If your favorites and the gallery's don't match, Settings shows which photos they are; tap one to open it in
+  your gallery and change it there (the app never touches the gallery's favorites)
 - Create, rename or delete tags, and import or export them as JSON
 - Copies saved from the editor keep the original's tags
 - Copy every photo with a tag into a new folder (for example to use them in another app)
@@ -358,7 +361,10 @@ released under the same licence, with its source code.
   etiqueta y tócala una vez para exigirla, dos para excluirla y tres para quitarla. Varias se
   combinan (todas las exigidas y ninguna de las excluidas), y cada una muestra cuántas fotos la
   tienen de verdad
-- Ver las fotos sin etiquetas, y abrir cualquier foto en tu app de galería
+- Ver las fotos sin etiquetas, y abrir cualquier foto en tu app de galería (recuerda la app que elijas; se cambia
+  en Ajustes)
+- Si tus favoritas y las de la galería no coinciden, Ajustes te dice qué fotos son; toca una para abrirla en tu
+  galería y cambiarla allí (la app nunca toca las favoritas de la galería)
 - Crea etiquetas, cámbiales el nombre o bórralas, e impórtalas o expórtalas en JSON
 - Las copias guardadas desde el editor conservan las etiquetas de la original
 - Copia todas las fotos de una etiqueta a una carpeta nueva (por ejemplo, para usarlas en otra app)
